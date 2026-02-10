@@ -2,15 +2,12 @@
    1. GRUNDLAGEN & VARIABLEN
    ========================================= */
 :root {
-    /* Farbpalette */
-    --primary-green: #557A46; /* Moosgrün - Hauptfarbe */
+    --primary-green: #557A46;
     --dark-green: #3a5530;
     --accent-color: #8CAB7E;
     --text-color: #333;
     --bg-light: #f9fdf9;
     --white: #ffffff;
-    
-    /* Schriftarten (Systemschriften für Datenschutz) */
     --heading-font: Georgia, 'Times New Roman', Times, serif; 
     --body-font: Arial, Helvetica, sans-serif;
 }
@@ -28,7 +25,6 @@ body {
     background-color: var(--white);
 }
 
-/* Überschriften Design */
 h1, h2, h3, h4 {
     font-family: var(--heading-font);
     color: var(--dark-green);
@@ -44,7 +40,6 @@ ul {
     list-style: none;
 }
 
-/* Container hält den Inhalt mittig mit max. Breite */
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -54,9 +49,6 @@ ul {
 .text-center { text-align: center; }
 .mb-large { margin-bottom: 3rem; }
 
-/* =========================================
-   2. BUTTONS
-   ========================================= */
 .btn {
     display: inline-block;
     background-color: var(--primary-green);
@@ -71,16 +63,13 @@ ul {
     background-color: var(--dark-green);
 }
 
-/* =========================================
-   3. NAVIGATION
-   ========================================= */
 .navbar {
     background: var(--white);
     height: 80px;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: sticky; /* Menü bleibt oben kleben */
+    position: sticky;
     top: 0;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
@@ -93,7 +82,6 @@ ul {
     width: 100%;
 }
 
-/* Logo Bereich links */
 .logo {
     display: flex;
     align-items: center;
@@ -108,7 +96,6 @@ ul {
     font-size: 1.5rem;
 }
 
-/* Menü Links rechts */
 .nav-menu {
     display: flex;
     align-items: center;
@@ -125,7 +112,6 @@ ul {
     color: var(--primary-green);
 }
 
-/* Hervorgehobener Button im Menü */
 .btn-nav {
     background-color: var(--primary-green);
     color: white !important;
@@ -133,7 +119,6 @@ ul {
     border-radius: 20px;
 }
 
-/* Hamburger Menü für Handys */
 .menu-toggle {
     display: none;
     cursor: pointer;
@@ -147,15 +132,8 @@ ul {
     background-color: var(--dark-green);
 }
 
-/* =========================================
-   4. HERO SECTIONS (Startbilder)
-   ========================================= */
-/* Das große Bild auf der Startseite */
 .hero {
     height: 80vh;
-    /* WICHTIG: Pfad korrigiert für Ordner-Struktur! 
-       .. = Raus aus CSS Ordner
-       /JPGs = Rein in JPGs Ordner */
     background-image: url('../JPGs/Hofvonoben.jpeg');
     background-size: cover;
     background-position: center;
@@ -168,7 +146,6 @@ ul {
     color: var(--white);
 }
 
-/* Kleinere Header für Unterseiten */
 .sub-hero {
     height: 50vh; 
     background-size: cover;
@@ -183,7 +160,6 @@ ul {
     background-color: #555;
 }
 
-/* Dunkler Schleier über dem Bild für bessere Lesbarkeit */
 .hero-overlay {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -213,9 +189,6 @@ ul {
     text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
 }
 
-/* =========================================
-   5. INHALTS-BEREICHE
-   ========================================= */
 .section { padding: 80px 0; }
 .bg-light { background-color: var(--bg-light); }
 
@@ -227,7 +200,6 @@ ul {
     margin-bottom: 0.5rem;
 }
 
-/* Der weiße Kasten unter dem Startbild */
 .banner-box {
     margin-top: -50px;
     position: relative;
@@ -247,25 +219,21 @@ ul {
 .banner-border h2 { font-size: 2.5rem; color: var(--primary-green); }
 .banner-border p { max-width: 700px; margin: 0 auto; font-size: 0.9rem; color: #666; font-weight: 600; }
 
-/* Split Layouts (Bild links, Text rechts) */
 .split-layout { display: flex; align-items: center; gap: 50px; }
-.split-layout.reverse { flex-direction: row-reverse; } /* Bild rechts, Text links */
+.split-layout.reverse { flex-direction: row-reverse; }
 .text-block, .image-block { flex: 1; }
 .text-block h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
 .image-block img { width: 100%; height: auto; border-radius: 5px; box-shadow: 10px 10px 0px var(--accent-color); }
 
-/* Abstand für Buttons in Textblöcken */
 .text-block .btn {
     margin-top: 30px;
 }
 
-/* Styling für Unterseiten Texte */
 .detail-content { max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8; }
 .detail-list { margin: 20px 0; padding-left: 20px; }
 .detail-list li { margin-bottom: 10px; list-style-type: disc; color: var(--dark-green); font-weight: 600; }
 .back-link { display: inline-block; margin-top: 30px; color: var(--primary-green); font-weight: bold; text-decoration: underline; }
 
-/* Features Grid (Die Karten auf der Startseite) */
 .features-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -286,9 +254,6 @@ ul {
 .feature-img img { width: 100%; height: 250px; object-fit: cover; }
 .feature-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
 
-/* =========================================
-   6. KARTE & FOOTER
-   ========================================= */
 .map-section { background-color: var(--bg-light); }
 .map-container {
     position: relative;
@@ -301,7 +266,6 @@ ul {
 }
 .map-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-/* Platzhalter für Google Maps (Datenschutz) */
 .map-placeholder {
     width: 100%; height: 100%;
     position: absolute; top: 0; left: 0;
@@ -315,7 +279,6 @@ ul {
 .map-placeholder p { max-width: 400px; margin-bottom: 20px; }
 .map-placeholder.hidden { display: none; }
 
-/* --- FOOTER STYLES (Logo in der Mitte) --- */
 .footer {
     background-color: var(--primary-green);
     color: var(--white);
@@ -323,7 +286,6 @@ ul {
     text-align: center; 
 }
 
-/* Flexbox Layout für 3 Spalten */
 .footer-content {
     display: flex;
     justify-content: space-between; 
@@ -334,8 +296,8 @@ ul {
 }
 
 .footer-box { flex: 0 1 300px; }
-.footer-box:first-child { text-align: left; } /* Links bündig */
-.footer-box:last-child { text-align: right; } /* Rechts bündig */
+.footer-box:first-child { text-align: left; }
+.footer-box:last-child { text-align: right; }
 
 .logo-box {
     flex: 0 0 auto;
@@ -355,7 +317,6 @@ ul {
     border-radius: 0;
 }
 
-/* Rechtliche Links Footer */
 .footer-legal {
     text-align: center; margin-top: 20px; padding-top: 20px;
     border-top: 1px solid rgba(255,255,255,0.2);
@@ -366,9 +327,6 @@ ul {
 }
 .footer-legal a:hover { opacity: 1; text-decoration: underline; }
 
-/* =========================================
-   7. RESPONSIVE DESIGN (Handy Anpassungen)
-   ========================================= */
 @media (max-width: 768px) {
     .menu-toggle { display: block; }
     
@@ -380,12 +338,10 @@ ul {
     .nav-menu.active { left: 0; }
     .nav-menu li { margin: 15px 0; }
 
-    /* Footer Mobile: Alles untereinander, Logo zuerst */
     .footer-content { flex-direction: column; text-align: center; }
     .footer-box { flex: 0 0 auto; width: 100%; text-align: center !important; }
     .logo-box { order: -1; margin-bottom: 20px; flex: 0 0 auto; width: auto; }
 
-    /* Mobile Hero Bild */
     .hero {
         background-size: 100% auto;       
         background-repeat: no-repeat;
@@ -406,7 +362,6 @@ ul {
     .feature-img img { height: 200px; }
 }
 
-/* Navbar Logo Größe Fix */
 .navbar .logo img.nav-logo {
     height: 50px !important;
     width: auto !important;
@@ -414,7 +369,7 @@ ul {
     display: block;
 }
 
-/* Cookie Banner */
+/* --- COOKIE BANNER --- */
 .cookie-banner {
     position: fixed; bottom: 0; left: 0; width: 100%;
     background-color: var(--white);
@@ -424,6 +379,7 @@ ul {
     display: none; animation: slideUp 0.5s ease-out;
 }
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
 .cookie-content {
     max-width: 1200px; margin: 0 auto; display: flex;
     justify-content: space-between; align-items: center;
@@ -431,9 +387,27 @@ ul {
 }
 .cookie-content p { margin: 0; font-size: 0.95rem; color: var(--text-color); flex: 1; min-width: 280px; }
 .cookie-content a { color: var(--primary-green); text-decoration: underline; font-weight: 600; }
-.cookie-btn {
+
+/* Container für die beiden Buttons */
+.cookie-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* Button 1: Akzeptieren (Grün gefüllt) */
+.cookie-btn-primary {
     background-color: var(--primary-green); color: white;
     border: none; padding: 10px 25px; border-radius: 25px;
     cursor: pointer; font-weight: 600; white-space: nowrap;
+    transition: 0.3s;
 }
-.cookie-btn:hover { background-color: var(--dark-green); }
+.cookie-btn-primary:hover { background-color: var(--dark-green); }
+
+/* Button 2: Ablehnen (Weiß mit grünem Rand) */
+.cookie-btn-secondary {
+    background-color: transparent; color: var(--primary-green);
+    border: 2px solid var(--primary-green); padding: 8px 23px; border-radius: 25px;
+    cursor: pointer; font-weight: 600; white-space: nowrap;
+    transition: 0.3s;
+}
+.cookie-btn-secondary:hover { background-color: var(--bg-light); }

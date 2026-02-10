@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    /* --- MOBILE MENÜ (Hamburger) --- */
+    /* --- MOBILE MENÜ --- */
     const menuToggle = document.getElementById('mobile-menu');
     const navMenu = document.querySelector('.nav-menu');
 
@@ -10,14 +10,13 @@ document.addEventListener('DOMContentLoaded', () => {
             menuToggle.classList.toggle('is-active');
         });
 
-        // Menü schließen wenn Link geklickt wird
         document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
             navMenu.classList.remove('active');
             menuToggle.classList.remove('is-active');
         }));
     }
 
-    /* --- WEICHES SCROLLEN (Smooth Scroll) --- */
+    /* --- SMOOTH SCROLL --- */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -26,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const target = document.querySelector(targetId);
             if(target) {
-                const headerOffset = 80; // Wegen der fixen Navbar
+                const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
     
@@ -38,16 +37,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* --- COOKIE & GOOGLE MAPS LOGIK (DSGVO) --- */
+    /* --- COOKIE & GOOGLE MAPS LOGIK (DSGVO Explizit) --- */
     const cookieBanner = document.getElementById('cookie-banner');
     const acceptBtn = document.getElementById('accept-cookies');
+    const declineBtn = document.getElementById('decline-cookies');
     
     // Elemente für die Karte
     const mapPlaceholder = document.getElementById('map-placeholder');
     const mapIframe = document.getElementById('google-map');
     const mapActivateBtn = document.getElementById('activate-map-btn');
 
-    // Funktion: Karte wirklich laden (src Attribut setzen)
+    // Funktion: Karte laden
     function loadGoogleMaps() {
         if (mapIframe && mapPlaceholder) {
             const realUrl = mapIframe.getAttribute('data-src');
@@ -58,19 +58,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Funktion: Zustimmung speichern
+    // Funktion: Wenn "Alles akzeptieren" geklickt wird
     function acceptAll() {
-        localStorage.setItem('cookiesAccepted', 'true');
+        localStorage.setItem('cookiesAccepted', 'true'); // Speichert "true"
         if (cookieBanner) cookieBanner.style.display = 'none';
-        loadGoogleMaps();
+        loadGoogleMaps(); // Karte sofort laden
     }
 
-    // Check beim Start: Wurde schon zugestimmt?
-    if (localStorage.getItem('cookiesAccepted') === 'true') {
+    // Funktion: Wenn "Nur essenzielle / Ablehnen" geklickt wird
+    function declineAll() {
+        localStorage.setItem('cookiesAccepted', 'false'); // Speichert "false"
+        if (cookieBanner) cookieBanner.style.display = 'none';
+        // Karte wird NICHT geladen, Placeholder bleibt
+    }
+
+    // START PRÜFUNG: Was ist gespeichert?
+    const consentStatus = localStorage.getItem('cookiesAccepted');
+
+    if (consentStatus === 'true') {
+        // Wurde schon akzeptiert -> Banner weg, Karte an
         if (cookieBanner) cookieBanner.style.display = 'none';
         loadGoogleMaps();
+    } else if (consentStatus === 'false') {
+        // Wurde abgelehnt -> Banner weg, Karte AUS (Placeholder bleibt sichtbar)
+        if (cookieBanner) cookieBanner.style.display = 'none';
     } else {
-        // Banner anzeigen wenn noch nicht zugestimmt
+        // Noch gar nichts entschieden -> Banner anzeigen
         if (cookieBanner) {
             setTimeout(() => {
                 cookieBanner.style.display = 'block';
@@ -78,16 +91,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Klicks auf Buttons
+    // BUTTON EVENTS
+    // 1. Akzeptieren im Banner
     if (acceptBtn) {
-        acceptBtn.addEventListener('click', () => {
-            acceptAll();
-        });
+        acceptBtn.addEventListener('click', acceptAll);
     }
 
+    // 2. Ablehnen im Banner
+    if (declineBtn) {
+        declineBtn.addEventListener('click', declineAll);
+    }
+
+    // 3. Nachträglich auf der Karte aktivieren (Gilt als Akzeptieren)
     if (mapActivateBtn) {
-        mapActivateBtn.addEventListener('click', () => {
-            acceptAll();
-        });
+        mapActivateBtn.addEventListener('click', acceptAll);
     }
 });

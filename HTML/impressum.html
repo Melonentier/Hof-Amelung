@@ -6,6 +6,7 @@
     <title>Impressum | Hof Amelung</title>
     <link rel="icon" href="../JPGs/LOGO-HOF-AMELUNG.png" type="image/png">
     <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <nav class="navbar">
@@ -14,6 +15,9 @@
                 <img src="../JPGs/LOGO-HOF-AMELUNG.png" alt="Hof Amelung" class="nav-logo">
                 <span class="logo-text">Hof Amelung</span>
             </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
             <ul class="nav-menu">
                 <li><a href="../index.html" class="nav-link">Zur Startseite</a></li>
                 <li><a href="../index.html#kontakt" class="nav-link btn-nav">Kontakt</a></li>
@@ -99,10 +103,17 @@
     </footer>
     
     <script src="../JS/script.js"></script>
+    
     <div id="cookie-banner" class="cookie-banner">
         <div class="cookie-content">
-            <p>Cookies helfen uns bei der Bereitstellung unserer Dienste.</p>
-            <button id="accept-cookies" class="cookie-btn">Verstanden</button>
+            <p>
+                Wir nutzen Cookies auf unserer Website. Einige sind essenziell, andere helfen uns, Inhalte anzuzeigen. 
+                Weitere Informationen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.
+            </p>
+            <div class="cookie-buttons">
+                <button id="accept-cookies" class="cookie-btn-primary">Alle akzeptieren</button>
+                <button id="decline-cookies" class="cookie-btn-secondary">Nur essenzielle</button>
+            </div>
         </div>
     </div>
 </body>
