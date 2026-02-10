@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     
+    /* --- MOBILE MENÜ (Hamburger) --- */
     const menuToggle = document.getElementById('mobile-menu');
     const navMenu = document.querySelector('.nav-menu');
 

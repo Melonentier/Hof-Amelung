@@ -133,6 +133,7 @@ ul {
     border-radius: 20px;
 }
 
+/* Hamburger Menü für Handys */
 .menu-toggle {
     display: none;
     cursor: pointer;
@@ -152,6 +153,9 @@ ul {
 /* Das große Bild auf der Startseite */
 .hero {
     height: 80vh;
+    /* WICHTIG: Pfad korrigiert für Ordner-Struktur! 
+       .. = Raus aus CSS Ordner
+       /JPGs = Rein in JPGs Ordner */
     background-image: url('../JPGs/Hofvonoben.jpeg');
     background-size: cover;
     background-position: center;
