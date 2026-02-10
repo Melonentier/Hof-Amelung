@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }));
     }
 
-    /* --- SMOOTH SCROLL --- */
+    /* --- WEICHES SCROLLEN --- */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* --- COOKIE & GOOGLE MAPS LOGIK (DSGVO Explizit) --- */
+    /* --- COOKIE & GOOGLE MAPS LOGIK (DSGVO) --- */
     const cookieBanner = document.getElementById('cookie-banner');
     const acceptBtn = document.getElementById('accept-cookies');
     const declineBtn = document.getElementById('decline-cookies');
@@ -47,43 +47,43 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapIframe = document.getElementById('google-map');
     const mapActivateBtn = document.getElementById('activate-map-btn');
 
-    // Funktion: Karte laden
+    // Funktion: Karte laden (nur wenn erlaubt)
     function loadGoogleMaps() {
         if (mapIframe && mapPlaceholder) {
             const realUrl = mapIframe.getAttribute('data-src');
             if (realUrl) {
                 mapIframe.src = realUrl;
             }
-            mapPlaceholder.classList.add('hidden');
+            mapPlaceholder.classList.add('hidden'); // Versteckt den grauen Kasten
         }
     }
 
-    // Funktion: Wenn "Alles akzeptieren" geklickt wird
+    // Funktion: Wenn "Alle akzeptieren" geklickt wird
     function acceptAll() {
-        localStorage.setItem('cookiesAccepted', 'true'); // Speichert "true"
+        localStorage.setItem('cookiesAccepted', 'true');
         if (cookieBanner) cookieBanner.style.display = 'none';
         loadGoogleMaps(); // Karte sofort laden
     }
 
-    // Funktion: Wenn "Nur essenzielle / Ablehnen" geklickt wird
+    // Funktion: Wenn "Nur essenzielle" geklickt wird
     function declineAll() {
-        localStorage.setItem('cookiesAccepted', 'false'); // Speichert "false"
+        localStorage.setItem('cookiesAccepted', 'false');
         if (cookieBanner) cookieBanner.style.display = 'none';
-        // Karte wird NICHT geladen, Placeholder bleibt
+        // Karte wird NICHT geladen, Banner verschwindet einfach
     }
 
-    // START PRÜFUNG: Was ist gespeichert?
-    const consentStatus = localStorage.getItem('cookiesAccepted');
+    // Beim Start prüfen: Was hat der Nutzer früher entschieden?
+    const userDecision = localStorage.getItem('cookiesAccepted');
 
-    if (consentStatus === 'true') {
-        // Wurde schon akzeptiert -> Banner weg, Karte an
+    if (userDecision === 'true') {
+        // Erlaubt: Banner weg, Karte an
         if (cookieBanner) cookieBanner.style.display = 'none';
         loadGoogleMaps();
-    } else if (consentStatus === 'false') {
-        // Wurde abgelehnt -> Banner weg, Karte AUS (Placeholder bleibt sichtbar)
+    } else if (userDecision === 'false') {
+        // Abgelehnt: Banner weg, Karte bleibt aus (Placeholder sichtbar)
         if (cookieBanner) cookieBanner.style.display = 'none';
     } else {
-        // Noch gar nichts entschieden -> Banner anzeigen
+        // Noch keine Entscheidung: Banner anzeigen
         if (cookieBanner) {
             setTimeout(() => {
                 cookieBanner.style.display = 'block';
@@ -91,18 +91,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // BUTTON EVENTS
-    // 1. Akzeptieren im Banner
+    // Button Events hinzufügen
     if (acceptBtn) {
         acceptBtn.addEventListener('click', acceptAll);
     }
 
-    // 2. Ablehnen im Banner
     if (declineBtn) {
         declineBtn.addEventListener('click', declineAll);
     }
 
-    // 3. Nachträglich auf der Karte aktivieren (Gilt als Akzeptieren)
     if (mapActivateBtn) {
         mapActivateBtn.addEventListener('click', acceptAll);
     }

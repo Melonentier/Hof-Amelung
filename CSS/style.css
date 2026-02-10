@@ -2,7 +2,7 @@
    1. GRUNDLAGEN & VARIABLEN
    ========================================= */
 :root {
-    --primary-green: #557A46;
+    --primary-green: #557A46; /* Moosgrün - Hauptfarbe */
     --dark-green: #3a5530;
     --accent-color: #8CAB7E;
     --text-color: #333;
@@ -369,7 +369,7 @@ ul {
     display: block;
 }
 
-/* --- COOKIE BANNER --- */
+/* --- NEUES DESIGN FÜR COOKIE BANNER --- */
 .cookie-banner {
     position: fixed; bottom: 0; left: 0; width: 100%;
     background-color: var(--white);
@@ -394,20 +394,35 @@ ul {
     gap: 10px;
 }
 
-/* Button 1: Akzeptieren (Grün gefüllt) */
+/* 1. Knopf: Akzeptieren (Dunkelgrün gefüllt) */
 .cookie-btn-primary {
-    background-color: var(--primary-green); color: white;
-    border: none; padding: 10px 25px; border-radius: 25px;
-    cursor: pointer; font-weight: 600; white-space: nowrap;
+    background-color: var(--primary-green); 
+    color: white;
+    border: 2px solid var(--primary-green); 
+    padding: 8px 25px; 
+    border-radius: 25px;
+    cursor: pointer; 
+    font-weight: 600; 
+    white-space: nowrap;
     transition: 0.3s;
 }
-.cookie-btn-primary:hover { background-color: var(--dark-green); }
+.cookie-btn-primary:hover { 
+    background-color: var(--dark-green); 
+    border-color: var(--dark-green);
+}
 
-/* Button 2: Ablehnen (Weiß mit grünem Rand) */
+/* 2. Knopf: Nur essenzielle (Weiß mit grünem Rand) */
 .cookie-btn-secondary {
-    background-color: transparent; color: var(--primary-green);
-    border: 2px solid var(--primary-green); padding: 8px 23px; border-radius: 25px;
-    cursor: pointer; font-weight: 600; white-space: nowrap;
+    background-color: white; 
+    color: var(--primary-green);
+    border: 2px solid var(--primary-green); 
+    padding: 8px 23px; 
+    border-radius: 25px;
+    cursor: pointer; 
+    font-weight: 600; 
+    white-space: nowrap;
     transition: 0.3s;
 }
-.cookie-btn-secondary:hover { background-color: var(--bg-light); }
+.cookie-btn-secondary:hover { 
+    background-color: #f0f5f0; /* Ganz helles Grün beim Drüberfahren */
+}
