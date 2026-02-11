@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hochlandrinder | Hof Amelung</title>
+    <title>Unsere Rinder | Hof Amelung</title>
     <link rel="icon" href="../JPGs/LOGO-HOF-AMELUNG.png" type="image/png">
     <link rel="stylesheet" href="../CSS/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/all.min.css">    
+    <style>
+        /* Kontrast-Optimierung für den Header-Text */
+        .sub-hero .hero-content h1,
+        .sub-hero .hero-content p {
+            color: #ffffff !important;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9) !important;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -25,31 +33,32 @@
         </div>
     </nav>
 
-    <header class="sub-hero" style="background-image: url('../JPGs/Melonentier_Discord_Profilebild.png');">
-        <div class="hero-overlay"></div>
+    <header class="sub-hero" style="background-image: url('../JPGs/RinderAufWeide2.jpeg');">
+        <div class="hero-overlay" style="background: rgba(0, 0, 0, 0.2);"></div>
         <div class="hero-content">
-            <h1>Schottische Hochlandrinder</h1>
-            <p>Robust, friedlich und ganzjährig im Freien</p>
+            <h1>Unsere Rinder</h1>
+            <p>Außenklimahaltung mit viel Platz und Weidegang</p>
         </div>
     </header>
 
     <section class="section container">
         <div class="detail-content">
-            <h2>Die sanften Riesen vom Hof Amelung</h2>
-            <p>Unsere Schottischen Hochlandrinder sind nicht nur beeindruckend anzusehen, sie sind auch ein wichtiger Teil unserer nachhaltigen Landwirtschaft.</p>
+            <h2>Artgerechte Haltung im Fokus</h2>
+            <p>Seit der Übernahme des Betriebs Döpke im Jahr 2021 gehören auch wieder Rinder fest zum Hof Amelung. Uns ist es wichtig, den Tieren ein naturnahes Leben zu ermöglichen.</p>
             
-            <h3>Ganzjährige Weidehaltung</h3>
-            <p>Durch ihr dickes, zotteliges Fell sind diese Rinder perfekt an das Leben im Freien angepasst. Sie verbringen das ganze Jahr auf unseren Weiden, was nicht nur dem Tierwohl dient, sondern auch eine hervorragende Fleischqualität garantiert.</p>
+            <br>
+            
+            <h3>Freiheit und frische Luft</h3>
+            <p>Unsere Rinder leben in sogenannter Außenklimahaltung. Das bedeutet, sie sind nicht in einem geschlossenen Stall eingesperrt, sondern haben direkten Kontakt zum natürlichen Klima.</p>
             
             <ul class="detail-list">
-                <li><strong>Natürliche Lebensweise:</strong> Kein Kraftfutter, viel Bewegung.</li>
-                <li><strong>Landschaftspflege:</strong> Sie halten die Weiden auf natürliche Weise kurz.</li>
-                <li><strong>Langsam wachsend:</strong> Das sorgt für zartes, aromatisches Fleisch.</li>
+                <li><strong>Großer Laufhof:</strong> Die Tiere haben jederzeit Zugang zu einem befestigten Auslauf.</li>
+                <li><strong>Weidegang:</strong> Sobald das Wetter es zulässt, dürfen unsere Rinder raus auf die grünen Weiden.</li>
+                <li><strong>Bestes Futter:</strong> Wir achten auf eine ausgewogene Fütterung aus eigenem Anbau.</li>
             </ul>
 
-            <div class="image-block" style="margin-top: 40px;">
-                <img src="../JPGs/Melonentier_Discord_Profilebild.png" alt="Herde Hochlandrinder auf der Weide">
-            </div>
+            <br>
+            <p>Besuchen Sie uns gerne und machen Sie sich selbst ein Bild von unserer Herde!</p>
 
             <a href="../index.html" class="back-link">← Zurück zur Übersicht</a>
         </div>
@@ -67,13 +76,14 @@
                 </div>
                 <div class="footer-box">
                     <h3>Kontakt</h3>
-                    <p>Telefon: 05442 2166<br>E-Mail: info@hof-amelung.de</p>
+                    <p>Telefon: 05442 3439<br>E-Mail: melvin.melloh@gmail.com</p>
                 </div>
             </div>
         </div>
         <div class="container footer-legal">
             <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
+            <a href="javascript:void(0);" onclick="localStorage.removeItem('cookiesAccepted'); location.reload();">Cookie-Einstellungen widerrufen</a>
         </div>
         <div class="copyright" style="border-top: none; padding-top: 10px;">
             <p>© 2026 Hof Amelung.</p>
@@ -81,18 +91,5 @@
     </footer>
     
     <script src="../JS/script.js"></script>
-    
-    <div id="cookie-banner" class="cookie-banner">
-        <div class="cookie-content">
-            <p>
-                Wir nutzen Cookies auf unserer Website. Einige sind essenziell, andere helfen uns, Inhalte anzuzeigen. 
-                Weitere Informationen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.
-            </p>
-            <div class="cookie-buttons">
-                <button id="accept-cookies" class="cookie-btn-primary">Alle akzeptieren</button>
-                <button id="decline-cookies" class="cookie-btn-secondary">Nur essenzielle</button>
-            </div>
-        </div>
-    </div>
 </body>
 </html>

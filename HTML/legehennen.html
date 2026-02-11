@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legehennen | Hof Amelung</title>
+    <title>Legehennenhaltung | Hof Amelung</title>
     <link rel="icon" href="../JPGs/LOGO-HOF-AMELUNG.png" type="image/png">
     <link rel="stylesheet" href="../CSS/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/all.min.css">
+    <style>
+        /* Erhöhung des Kontrasts für die Schrift im Header */
+        .sub-hero .hero-content h1,
+        .sub-hero .hero-content p {
+            color: #ffffff !important; /* Schriftfarbe auf Weiß gesetzt */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7) !important; /* Schatten für bessere Lesbarkeit */
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -25,28 +33,33 @@
         </div>
     </nav>
 
-    <header class="sub-hero" style="background-image: url('../JPGs/Melonentier_Discord_Profilebild.png');">
+    <header class="sub-hero" style="background-image: url('../JPGs/HühnerImage2.jpeg');">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1>Unsere Legehennen</h1>
-            <p>Tierwohl, Freiland und frische Eier</p>
+            <h1>Legehennenhaltung</h1>
+            <p>Modernes Tierwohl und frische Eier direkt vom Hof</p>
         </div>
     </header>
 
     <section class="section container">
         <div class="detail-content">
-            <h2>Glückliche Hühner, Gute Eier</h2>
-            <p>Auf dem Hof Amelung glauben wir daran, dass Qualität beim Tierwohl beginnt.</p>
-            <h3>Haltungsform & Philosophie</h3>
-            <p>Unsere Ställe sind so konzipiert, dass die Hennen tagsüber Zugang zu frischer Luft und Scharrbereichen haben.</p>
-            <ul class="detail-list">
-                <li>Viel Platz zum Bewegen und Scharren</li>
-                <li>Hochwertiges Futter aus eigenem Anbau</li>
-                <li>Transparenz für den Verbraucher</li>
-            </ul>
-            <div class="image-block" style="margin-top: 40px;">
-                <img src="../JPGs/Melonentier_Discord_Profilebild.png" alt="Blick in den Stall">
+            <h2>Glückliche Hühner, beste Qualität</h2>
+            <p>Unsere Legehennenhaltung richtet sich nach den modernsten Standards für Tierwohl und Hygiene. Wir sind der Überzeugung, dass nur gesunde und zufriedene Tiere hochwertige Lebensmittel produzieren können.</p>
+            
+            <br>
+            
+            <h3>Moderne Ställe</h3>
+            <p>Unsere Ställe bieten den Tieren viel Platz, Tageslicht und Möglichkeiten, ihren natürlichen Verhaltensweisen nachzugehen. Dazu gehören Scharrbereiche, Sitzstangen und Nester für die Eiablage.</p>
+
+            <div style="margin-top: 40px;">
+                <figure style="margin: 0;">
+                    <img src="../JPGs/Staellevonoben.jpeg" alt="Luftbild der Hühnerställe" style="width: 100%; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <figcaption style="text-align: center; margin-top: 10px; font-style: italic; color: #666;">Stall 1 und Stall 2 im Drentweder Moor</figcaption>
+                </figure>
             </div>
+
+            <br><br>
+
             <a href="../index.html" class="back-link">← Zurück zur Übersicht</a>
         </div>
     </section>
@@ -63,13 +76,14 @@
                 </div>
                 <div class="footer-box">
                     <h3>Kontakt</h3>
-                    <p>Telefon: 05442 2166<br>E-Mail: info@hof-amelung.de</p>
+                    <p>Telefon: 05442 3439<br>E-Mail: melvin.melloh@gmail.com</p>
                 </div>
             </div>
         </div>
         <div class="container footer-legal">
             <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
+            <a href="javascript:void(0);" onclick="localStorage.removeItem('cookiesAccepted'); location.reload();">Cookie-Einstellungen widerrufen</a>
         </div>
         <div class="copyright" style="border-top: none; padding-top: 10px;">
             <p>© 2026 Hof Amelung.</p>
@@ -77,13 +91,9 @@
     </footer>
     
     <script src="../JS/script.js"></script>
-    
     <div id="cookie-banner" class="cookie-banner">
         <div class="cookie-content">
-            <p>
-                Wir nutzen Cookies auf unserer Website. Einige sind essenziell, andere helfen uns, Inhalte anzuzeigen. 
-                Weitere Informationen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.
-            </p>
+            <p>Wir nutzen Cookies auf unserer Website. Einige sind essenziell, andere helfen uns, Inhalte anzuzeigen. Weitere Informationen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
             <div class="cookie-buttons">
                 <button id="accept-cookies" class="cookie-btn-primary">Alle akzeptieren</button>
                 <button id="decline-cookies" class="cookie-btn-secondary">Nur essenzielle</button>

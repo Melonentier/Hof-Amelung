@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hof Amelung | Tradition & Innovation</title>
+    
     <link rel="icon" href="JPGs/LOGO-HOF-AMELUNG.png" type="image/png">
+    
     <link rel="stylesheet" href="CSS/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="CSS/all.min.css">
 </head>
 <body>
 
@@ -16,15 +19,20 @@
                 <img src="JPGs/LOGO-HOF-AMELUNG.png" alt="Hof Amelung" class="nav-logo">
                 <span class="logo-text">Hof Amelung</span>
             </a>
+            
             <div class="menu-toggle" id="mobile-menu">
                 <span class="bar"></span><span class="bar"></span><span class="bar"></span>
             </div>
+            
             <ul class="nav-menu">
                 <li><a href="#ueber-uns" class="nav-link">Über uns</a></li>
                 <li><a href="#melu" class="nav-link">Melu GbR</a></li>
-                <li><a href="#landwirtschaft" class="nav-link">Landwirtschaft</a></li>
-                <li><a href="#hochlandrinder" class="nav-link">Hochlandrinder</a></li>
-                <li><a href="#bienen" class="nav-link">Bienen & Natur</a></li>
+                <li><a href="#ackerbau" class="nav-link">Ackerbau</a></li>
+                <li><a href="#legehennen" class="nav-link">Legehennenhaltung</a></li>
+                <li><a href="#rinder" class="nav-link">Rinder</a></li>
+                
+                <li><a href="#bienen" class="nav-link">Naturschutz</a></li>
+                
                 <li><a href="#kontakt" class="nav-link btn-nav">Besuche uns</a></li>
             </ul>
         </div>
@@ -39,24 +47,21 @@
         </div>
     </header>
 
-    <section class="banner-box container">
-        <div class="banner-border">
-            <h2>Täglich frische Qualität</h2>
-            <p>Wir verbinden Familientradition mit Innovation und setzen auf wassersparende Bewässerung sowie sorgfältigen Anbau, um hochwertige Produkte auf Ihren Tisch zu bringen.</p>
-        </div>
-    </section>
-
     <section id="ueber-uns" class="section">
         <div class="container">
             <div class="split-layout">
                 <div class="text-block">
-                    <h3 class="sub-heading">Die Köpfe dahinter</h3>
-                    <h2>Carsten Amelung & Melvin Melloh</h2>
-                    <p>Auf dem Hof Amelung arbeiten Generationen und Visionen Hand in Hand. Carsten Amelung führt den Hof mit jahrelanger Erfahrung und dem Wissen um die Böden der Region.</p>
-                    <p>An seiner Seite steht Melvin Melloh. Zusammen bilden sie ein starkes Team, das traditionelle Landwirtschaft mit modernen unternehmerischen Ansätzen verbindet.</p>
+                    <h3 class="sub-heading">Unsere Hofgeschichte</h3>
+                    <h2>Seit 1878 in Familienhand</h2>
+                    <p>Unsere Geschichte auf dem Hof Amelung begann vor über 140 Jahren, als unsere Vorfahren aus der Region Hameln hier ihre Wurzeln schlugen. Mit jeder Generation ist der Hof gewachsen und hat sich den Zeiten angepasst.</p>
+                    
+                    <a href="HTML/hofgeschichte.html" class="btn">Ganze Geschichte lesen</a>
                 </div>
                 <div class="image-block">
-                    <img src="JPGs/Hofvonoben.jpeg" alt="Hof Amelung Übersicht">
+                    <figure style="margin: 0;">
+                        <img src="JPGs/HofFrüher.jpg" alt="Historische Ansicht Hof Amelung" style="box-shadow: 10px 10px 0px var(--accent-color); border-radius: 5px; width: 100%;">
+                        <figcaption style="text-align: center; margin-top: 15px; font-style: italic; color: #555; font-size: 0.95rem;">Ein früheres Bild des Hofes</figcaption>
+                    </figure>
                 </div>
             </div>
         </div>
@@ -68,99 +73,83 @@
                 <div class="text-block">
                     <h3 class="sub-heading">Melu GbR</h3>
                     <h2>Süße Früchte, Echter Geschmack</h2>
-                    <p>Unter dem Dach der <strong>Melu GbR</strong> konzentrieren wir uns auf das, was den Sommer am besten schmecken lässt: Unsere Erdbeeren.</p>
-                    <p>Direkt in dem Gewächshaus auf dem Hof gereift, garantieren wir kurze Wege und maximale Frische.</p>
+                    <p>Zusammen mit Lukas Reeßing produziert Melvin Melloh im Gewächshaus auf dem Hof Erdbeeren in einem Stellagesystem.</p>
+                    <p>Hier werden sie von Hummeln bestäubt und andere Nützlinge schützen sie vor Schädlingen. So brauchen wir viel weniger Pflanzenschutzmittel. Deswegen sind unsere Erdbeeren besonders früh reif und immer schön sauber.</p>
                     <a href="#kontakt" class="btn">Verkaufsstellen finden</a>
                 </div>
                 <div class="image-block">
-                    <img src="JPGs/MelvinErdbeeren.jpg" alt="Frische Erdbeeren vom Hof Amelung">
+                    <img src="JPGs/MelvinErdbeeren.jpg" alt="Melvin und Lukas bei den Erdbeeren">
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="landwirtschaft" class="section container">
-        <h2 class="text-center mb-large">Moderne Landwirtschaft</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-img">
-                    <a href="HTML/beregnung.html">
-                        <img src="JPGs/Melonentier_Discord_Profilebild.png" alt="Kreisberegnungsanlage">
-                    </a>
-                </div>
-                <div class="feature-content">
-                    <h3>Kreisberegnungsanlagen</h3>
-                    <p>Wasser ist eine kostbare Ressource. Unsere modernen Kreisberegnungsanlagen sorgen für eine effiziente und gleichmäßige Wasserverteilung.</p>
-                    <a href="HTML/beregnung.html" class="btn" style="margin-top: 20px; font-size: 0.9rem;">Mehr erfahren</a>
-                </div>
-            </div>
-            <div class="feature-card">
-                <div class="feature-img">
-                    <a href="HTML/legehennen.html">
-                        <img src="JPGs/Melonentier_Discord_Profilebild.png" alt="Legehennenstall">
-                    </a>
-                </div>
-                <div class="feature-content">
-                    <h3>Unsere Legehennenställe</h3>
-                    <p>Tierwohl steht bei uns im Fokus. Unsere Legehennen leben in modernen Ställen mit viel Platz, Licht und Beschäftigungsmöglichkeiten.</p>
-                    <a href="HTML/legehennen.html" class="btn" style="margin-top: 20px; font-size: 0.9rem;">Mehr erfahren</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="hochlandrinder" class="section bg-light">
+    <section id="ackerbau" class="section">
         <div class="container">
             <div class="split-layout">
                 <div class="text-block">
-                    <h3 class="sub-heading">Naturnahe Haltung</h3>
-                    <h2>Schottische Hochlandrinder</h2>
-                    <p>Unsere Hochlandrinder sind echte Naturburschen. Mit ihrem zotteligen Fell trotzen sie jedem Wetter und leben das ganze Jahr über auf unseren Weiden.</p>
-                    <p>Diese artgerechte Haltung sorgt nicht nur für glückliche Tiere, sondern auch für eine exzellente Fleischqualität und natürliche Landschaftspflege.</p>
-                    <a href="HTML/hochlandrinder.html" class="btn">Mehr über die Herde</a>
+                    <h3 class="sub-heading">Ressourcenschonend</h3>
+                    <h2>Ackerbau & Beregnung</h2>
+                    <p>Wasser ist eine kostbare Ressource. Unsere modernen Kreisberegnungsanlagen sorgen für eine effiziente und gleichmäßige Wasserverteilung auf unseren Feldern.</p>
+                    <a href="HTML/beregnung.html" class="btn">Mehr erfahren</a>
                 </div>
                 <div class="image-block">
-                    <img src="JPGs/Melonentier_Discord_Profilebild.png" alt="Hochlandrinder auf dem Hof Amelung">
+                    <img src="JPGs/Trecker.jpeg" alt="Traktor auf dem Feld">
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="bienen" class="section">
+    <section id="legehennen" class="section bg-light">
         <div class="container">
             <div class="split-layout reverse">
                 <div class="text-block">
-                    <h3 class="sub-heading">Verantwortung & Naturschutz</h3>
-                    <h2>Wir sind Bienenfreundlicher Landwirt</h2>
-                    <p>Wir sind stolz auf unsere Auszeichnung als <strong>"Bienenfreundlicher Landwirt"</strong>. Für uns bedeutet Landwirtschaft nicht nur Ertrag, sondern auch Verantwortung für die Natur.</p>
-                    <ul class="detail-list">
-                        <li><strong>Blühstreifen:</strong> Wir legen gezielt Blühflächen an.</li>
-                        <li><strong>Schonender Pflanzenschutz:</strong> Zum Schutz der Bienen.</li>
-                    </ul>
+                    <h3 class="sub-heading">Tierwohl</h3>
+                    <h2>Legehennenhaltung</h2>
+                    <p>Tierwohl steht bei uns im Fokus. Unsere Legehennen leben in modernen Ställen mit viel Platz, Licht und Beschäftigungsmöglichkeiten.</p>
+                    <a href="HTML/legehennen.html" class="btn">Mehr erfahren</a>
                 </div>
                 <div class="image-block">
-                    <img src="JPGs/Melonentier_Discord_Profilebild.png" alt="Zertifikat Bienenfreundlicher Landwirt">
+                    <img src="JPGs/HühnerImage2.jpeg" alt="Legehennen im Stall">
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section container" style="margin-bottom: 40px;">
-        <h2 class="text-center mb-large">Unsere Grundsätze</h2>
-        <div class="features-grid">
-            <div class="feature-card" style="text-align: center; padding: 40px 20px;">
-                <div style="margin-bottom: 20px;">
-                    <img src="JPGs/Melonentier_Discord_Profilebild.png" alt="Carsten Amelung" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: top; border: 4px solid var(--primary-green);">
+    <section id="rinder" class="section">
+        <div class="container">
+            <div class="split-layout">
+                <div class="text-block">
+                    <h3 class="sub-heading">Artgerechte Haltung</h3>
+                    <h2>Unsere Rinder</h2>
+                    <p>Unsere Rinder werden in Außenklimahaltung gehalten.</p>
+                    <p>Sie haben immer Zugang zu einem großen Laufhof und wenn das Wetter nicht zu schlecht ist auch zur Weide.</p>
+                    <a href="HTML/hochlandrinder.html" class="btn">Mehr über die Herde</a>
                 </div>
-                <h3>Carsten Amelung</h3>
-                <p style="font-style: italic; font-size: 1.1rem; color: #555;">"Landwirtschaft bedeutet für mich, Verantwortung zu übernehmen."</p>
+                <div class="image-block">
+                    <img src="JPGs/RinderAufWeide.jpeg" alt="Rinder auf der Weide">
+                </div>
             </div>
-            <div class="feature-card" style="text-align: center; padding: 40px 20px;">
-                <div style="margin-bottom: 20px;">
-                    <img src="JPGs/Melonentier_Discord_Profilebild.png" alt="Melvin Melloh" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: top; border: 4px solid var(--primary-green);">
+        </div>
+    </section>
+
+    <section id="bienen" class="section bg-light">
+        <div class="container">
+            <div class="split-layout reverse">
+                <div class="text-block">
+                    <h3 class="sub-heading">Verantwortung</h3>
+                    <h2>Aktiver Naturschutz</h2>
+                    <p>Auf unserem Hof betreiben wir aktiven Naturschutz, um die Artenvielfalt zu fördern und unsere Umwelt zu schonen:</p>
+                    <ul class="detail-list">
+                        <li>Wir bauen Zwischenfruchtmischungen an, die Nahrung und Lebensraum für Insekten bieten.</li>
+                        <li>Wir pflegen Kooperationen mit Imkern.</li>
+                        <li>Wir lassen im Wald Totholz liegen.</li>
+                        <li>Wir bieten durch Windschutzhecken und unberührte Biotope noch mehr Lebensräume.</li>
+                    </ul>
                 </div>
-                <h3>Melvin Melloh</h3>
-                <p style="font-style: italic; font-size: 1.1rem; color: #555;">"Innovation ist der Schlüssel zur Nachhaltigkeit."</p>
+                <div class="image-block">
+                    <img src="JPGs/Naturschutz.jpg" alt="Naturschutz auf dem Hof Amelung">
+                </div>
             </div>
         </div>
     </section>
@@ -168,6 +157,7 @@
     <section id="anfahrt" class="section map-section">
         <div class="container">
             <h2 class="text-center mb-large">Hier finden Sie uns</h2>
+            
             <div class="map-container">
                 <div id="map-placeholder" class="map-placeholder">
                     <h3>Karte deaktiviert</h3>
@@ -177,12 +167,20 @@
                     </p>
                     <button id="activate-map-btn" class="btn">Karte laden & zustimmen</button>
                 </div>
+
                 <iframe 
                     id="google-map"
-                    width="100%" height="450" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" 
-                    src="" data-src="https://maps.google.com/maps?q=Fresenhede%207,%2049406%20Drentwede&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                    width="100%" 
+                    height="450" 
+                    frameborder="0" 
+                    scrolling="no" 
+                    marginheight="0" 
+                    marginwidth="0" 
+                    src=""
+                    data-src="https://maps.google.com/maps?q=Fresenhede%207,%2049406%20Drentwede&t=&z=15&ie=UTF8&iwloc=&output=embed">
                 </iframe>
             </div>
+            
             <p class="text-center" style="margin-top: 20px; color: #666;">
                 <small>Klicken Sie auf "Größere Karte ansehen", um die Route zu planen.</small>
             </p>
@@ -196,12 +194,14 @@
                     <h3>Besuche uns</h3>
                     <p><strong>Hof Amelung</strong><br>Fresenhede 7<br>49406 Drentwede</p>
                 </div>
+                
                 <div class="footer-box logo-box">
                     <img src="JPGs/LOGO-HOF-AMELUNG.png" alt="Hof Amelung Logo" class="footer-logo">
                 </div>
+                
                 <div class="footer-box">
                     <h3>Kontakt</h3>
-                    <p>Telefon: 05442 2166<br>E-Mail: info@hof-amelung.de</p>
+                    <p>Telefon: 05442 3439<br>E-Mail: melvin.melloh@gmail.com</p>
                 </div>
             </div>
         </div>
@@ -209,6 +209,7 @@
         <div class="container footer-legal">
             <a href="HTML/impressum.html">Impressum</a>
             <a href="HTML/datenschutz.html">Datenschutz</a>
+            <a href="javascript:void(0);" onclick="localStorage.removeItem('cookiesAccepted'); location.reload();">Cookie-Einstellungen widerrufen</a>
         </div>
         
         <div class="copyright" style="border-top: none; padding-top: 10px;">

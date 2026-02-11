@@ -2,17 +2,18 @@
    1. GRUNDLAGEN & VARIABLEN
    ========================================= */
 :root {
-    --primary-green: #557A46;
+    --primary-green: #557A46; /* Moosgrün - Hauptfarbe */
     --dark-green: #3a5530;
     --accent-color: #8CAB7E;
     --text-color: #333;
     --bg-light: #f9fdf9;
     --white: #ffffff;
+    
     --heading-font: Georgia, 'Times New Roman', Times, serif; 
     --body-font: Arial, Helvetica, sans-serif;
 }
 
-/* Verhindert horizontales Scrollen bei zu breiten Elementen */
+/* Verhindert horizontales Scrollen */
 html, body {
     overflow-x: hidden;
     width: 100%;
@@ -30,7 +31,10 @@ body {
     color: var(--text-color);
     background-color: var(--white);
     
-    /* Wichtig für Silbentrennung im Deutschen */
+    /* Platzhalter für die fixierte Navbar, damit nichts verdeckt wird */
+    padding-top: 80px; 
+
+    /* Wichtig für Silbentrennung */
     hyphens: auto; 
     -webkit-hyphens: auto;
 }
@@ -77,7 +81,7 @@ ul {
 }
 
 /* =========================================
-   3. NAVIGATION
+   3. NAVIGATION (FIXED)
    ========================================= */
 .navbar {
     background: var(--white);
@@ -85,8 +89,13 @@ ul {
     display: flex;
     justify-content: center;
     align-items: center;
-    position: sticky;
+    
+    /* Navbar klebt immer oben fest */
+    position: fixed; 
     top: 0;
+    left: 0;
+    width: 100%;
+    
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
@@ -149,7 +158,7 @@ ul {
 }
 
 /* =========================================
-   4. HERO SECTIONS
+   4. HERO SECTIONS (Startbilder)
    ========================================= */
 .hero {
     height: 80vh;
@@ -223,7 +232,7 @@ ul {
 }
 
 .banner-box {
-    margin-top: -50px; /* Hier ist die Desktop-Überschneidung */
+    margin-top: -50px;
     position: relative;
     z-index: 10;
     background: var(--white);
@@ -419,8 +428,6 @@ ul {
         padding: 0 20px; 
     }
 
-    /* --- HIER IST DIE ÄNDERUNG: ABSTAND BANNER-BOX --- */
-    /* Ersetzt die -50px aus der Desktop-Ansicht durch 30px Luft nach oben */
     .banner-box {
         margin-top: 30px; 
     }
@@ -455,6 +462,7 @@ ul {
     .footer-box { flex: 0 0 auto; width: 100%; text-align: center !important; }
     .logo-box { order: -1; margin-bottom: 20px; flex: 0 0 auto; width: auto; }
 
+    /* --- HERO SECTION (Startbild) MOBILE UPDATE --- */
     .hero {
         height: auto; 
         min-height: 85vh; 
@@ -462,7 +470,7 @@ ul {
         background-size: 100% auto; 
         background-repeat: no-repeat;
         background-position: top center;
-        background-color: var(--primary-green); 
+        background-color: var(--white); 
         padding: 0;
         display: flex;
         align-items: flex-start; 
@@ -481,38 +489,54 @@ ul {
         text-align: center;
         margin-top: 60vw; 
         margin-bottom: 50px;
+        color: var(--primary-green); 
     }
 
     .hero h1 { 
         font-size: 2.2rem; 
         margin-top: 0; 
         margin-bottom: 15px; 
-        color: var(--white);
+        color: inherit; 
         text-shadow: none;
     }
 
     .hero p {
         font-size: 1.1rem;
         margin-bottom: 30px; 
-        color: var(--white);
+        color: var(--dark-green); 
         text-shadow: none;
     }
 
     .hero .btn {
-        background-color: var(--white);
-        color: var(--primary-green);
-        border: 2px solid var(--white);
+        background-color: var(--primary-green);
+        color: var(--white);
+        border: 2px solid var(--primary-green);
         font-size: 1.1rem;
         padding: 12px 35px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     }
     .hero .btn:hover {
-        background-color: #f0f5f0;
+        background-color: var(--dark-green);
+        border-color: var(--dark-green);
     }
 
     .sub-hero { height: 40vh; background-size: cover; background-position: center; }
     .banner-border h2 { font-size: 2rem; }
     .feature-img img { height: 200px; }
+
+    /* --- FOOTER MOBILE ANPASSUNG (REIHENFOLGE) --- */
+    .footer-legal {
+        display: flex;
+        flex-direction: column; /* Links untereinander stapeln */
+        align-items: center;
+        gap: 15px; /* Abstand zwischen den Links */
+    }
+
+    /* Verschiebt den dritten Link (Cookie-Einstellungen) an die erste Stelle */
+    .footer-legal a:nth-child(3) {
+        order: -1; 
+        margin-bottom: 5px;
+    }
 
     .cookie-buttons {
         flex-direction: column;
@@ -523,5 +547,154 @@ ul {
         width: 100%;
         text-align: center;
         padding: 12px 0;
+    }
+}
+
+/* =========================================
+   9. ZEITSTRAHL (TIMELINE)
+   ========================================= */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px 0;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: var(--primary-green);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+    border-radius: 2px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+    box-sizing: border-box;
+}
+
+.timeline-item.left { left: 0; text-align: right; }
+.timeline-item.right { left: 50%; text-align: left; }
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    right: -10px;
+    background-color: var(--white);
+    border: 4px solid var(--primary-green);
+    top: 25px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item.right::after {
+    left: -10px;
+}
+
+.timeline-content {
+    padding: 20px 30px;
+    background-color: var(--white);
+    position: relative;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+}
+
+.timeline-year {
+    font-family: var(--heading-font);
+    color: var(--primary-green);
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.timeline-content p {
+    margin: 0;
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    .timeline::after { left: 31px; }
+    .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+    .timeline-item.left, .timeline-item.right { left: 0; text-align: left; }
+    .timeline-item::after { left: 21px; }
+    .timeline-item.right::after { left: 21px; }
+    .timeline-year { font-size: 1.5rem; }
+}
+
+/* =========================================
+   SPEZIFISCHE SEITENANPASSUNGEN
+   ========================================= */
+
+/* Rinder-Seite Header Text */
+.rinder-hero .hero-content h1 {
+    color: #ffffff !important; 
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8) !important; 
+    font-size: 4rem; 
+}
+
+.rinder-hero .hero-content p {
+    color: #ffffff !important; 
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8) !important; 
+    font-size: 1.5rem; 
+    font-weight: 600;
+}
+
+/* Anpassung für mobile Geräte */
+@media (max-width: 768px) {
+    .rinder-hero .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .rinder-hero .hero-content p {
+        font-size: 1.2rem;
+    }
+
+    /* Header-Text auf Unterseiten nach oben schieben */
+    .sub-hero {
+        height: 40vh !important; /* Bildbereich etwas kompakter */
+        align-items: flex-start !important; /* Text startet oben statt in der Mitte */
+        padding-top: 40px !important; /* Exakter Abstand vom oberen Rand des Bildes */
+    }
+
+    .sub-hero .hero-content {
+        margin-top: 0 !important; /* Verhindert zusätzliches Verschieben */
+    }
+    /* Fix für den abgeschnittenen Google-Maps Button auf Mobile */
+    .map-container {
+        padding-bottom: 0 !important; /* Deaktiviert das schmale Querformat */
+        height: 480px !important;      /* Gibt dem Kasten genug feste Höhe für Text + Button */
+    }
+
+    .map-placeholder {
+        padding: 30px 15px !important; /* Etwas mehr Platz im Inneren */
+    }
+
+    #activate-map-btn {
+        margin-top: 10px !important;
+        padding: 12px 20px !important; /* Macht den Button griffiger */
+    }
+    /* Sorgt dafür, dass Texte auf Unterseiten mobil mehr Platz zum Rand haben */
+    .detail-content {
+        padding: 0 10px; /* Zusätzlicher Puffer, damit es wie auf der Startseite wirkt */
+    }
+
+    /* Verbessert den Abstand der Listen auf Unterseiten */
+    .detail-list {
+        margin-left: 20px !important;
+        padding-right: 10px;
     }
 }

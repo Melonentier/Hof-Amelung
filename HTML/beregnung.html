@@ -6,6 +6,14 @@
     <title>Kreisberegnung | Hof Amelung</title>
     <link rel="icon" href="../JPGs/LOGO-HOF-AMELUNG.png" type="image/png">
     <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/all.min.css">
+    <style>
+        /* Kontrast-Optimierung für den Header-Text auf dieser Seite */
+        .sub-hero .hero-content h1 {
+            color: #ffffff !important; /* Weiße Schrift für maximale Lesbarkeit */
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9) !important; /* Starker Schatten */
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar">
@@ -14,6 +22,9 @@
                 <img src="../JPGs/LOGO-HOF-AMELUNG.png" alt="Hof Amelung" class="nav-logo">
                 <span class="logo-text">Hof Amelung</span>
             </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
             <ul class="nav-menu">
                 <li><a href="../index.html" class="nav-link">Zur Startseite</a></li>
                 <li><a href="../index.html#kontakt" class="nav-link btn-nav">Kontakt</a></li>
@@ -21,11 +32,10 @@
         </div>
     </nav>
 
-    <header class="sub-hero" style="background-image: url('../JPGs/Melonentier_Discord_Profilebild.png');">
+    <header class="sub-hero" style="background-image: url('../JPGs/Trecker.jpeg');">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1>Kreisberegnung</h1>
-            <p>Ressourcenschonend und effizient</p>
+            <h1>Ackerbau</h1>
         </div>
     </header>
 
@@ -43,9 +53,7 @@
             <br>
             <h3>Verantwortung für die Natur</h3>
             <p>Wir entnehmen nur so viel Wasser, wie die Pflanzen wirklich benötigen.</p>
-            <div class="image-block" style="margin-top: 40px;">
-                 <img src="../JPGs/Melonentier_Discord_Profilebild.png" alt="Detail der Anlage">
-            </div>
+            
             <a href="../index.html" class="back-link">← Zurück zur Übersicht</a>
         </div>
     </section>
@@ -62,13 +70,14 @@
                 </div>
                 <div class="footer-box">
                     <h3>Kontakt</h3>
-                    <p>Telefon: 05442 2166<br>E-Mail: info@hof-amelung.de</p>
+                    <p>Telefon: 05442 3439<br>E-Mail: melvin.melloh@gmail.com</p>
                 </div>
             </div>
         </div>
         <div class="container footer-legal">
             <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
+            <a href="javascript:void(0);" onclick="localStorage.removeItem('cookiesAccepted'); location.reload();">Cookie-Einstellungen widerrufen</a>
         </div>
         <div class="copyright" style="border-top: none; padding-top: 10px;">
             <p>© 2026 Hof Amelung.</p>
@@ -79,7 +88,7 @@
     
     <div id="cookie-banner" class="cookie-banner">
         <div class="cookie-content">
-            <p>Wir nutzen Cookies. <a href="datenschutz.html">Mehr erfahren</a>.</p>
+            <p>Wir nutzen Cookies auf unserer Website. Einige sind essenziell, andere helfen uns, Inhalte anzuzeigen. Weitere Informationen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
             <div class="cookie-buttons">
                 <button id="accept-cookies" class="cookie-btn-primary">Alle akzeptieren</button>
                 <button id="decline-cookies" class="cookie-btn-secondary">Nur essenzielle</button>
