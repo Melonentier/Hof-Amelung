@@ -2,7 +2,7 @@
    1. GRUNDLAGEN & VARIABLEN
    ========================================= */
 :root {
-    --primary-green: #557A46; /* Moosgrün - Hauptfarbe */
+    --primary-green: #557A46;
     --dark-green: #3a5530;
     --accent-color: #8CAB7E;
     --text-color: #333;
@@ -10,6 +10,12 @@
     --white: #ffffff;
     --heading-font: Georgia, 'Times New Roman', Times, serif; 
     --body-font: Arial, Helvetica, sans-serif;
+}
+
+/* Verhindert horizontales Scrollen bei zu breiten Elementen */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
 }
 
 * {
@@ -23,6 +29,10 @@ body {
     line-height: 1.6;
     color: var(--text-color);
     background-color: var(--white);
+    
+    /* Wichtig für Silbentrennung im Deutschen */
+    hyphens: auto; 
+    -webkit-hyphens: auto;
 }
 
 h1, h2, h3, h4 {
@@ -49,6 +59,9 @@ ul {
 .text-center { text-align: center; }
 .mb-large { margin-bottom: 3rem; }
 
+/* =========================================
+   2. BUTTONS
+   ========================================= */
 .btn {
     display: inline-block;
     background-color: var(--primary-green);
@@ -63,6 +76,9 @@ ul {
     background-color: var(--dark-green);
 }
 
+/* =========================================
+   3. NAVIGATION
+   ========================================= */
 .navbar {
     background: var(--white);
     height: 80px;
@@ -132,6 +148,9 @@ ul {
     background-color: var(--dark-green);
 }
 
+/* =========================================
+   4. HERO SECTIONS
+   ========================================= */
 .hero {
     height: 80vh;
     background-image: url('../JPGs/Hofvonoben.jpeg');
@@ -189,6 +208,9 @@ ul {
     text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
 }
 
+/* =========================================
+   5. INHALTS-BEREICHE
+   ========================================= */
 .section { padding: 80px 0; }
 .bg-light { background-color: var(--bg-light); }
 
@@ -230,7 +252,7 @@ ul {
 }
 
 .detail-content { max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8; }
-.detail-list { margin: 20px 0; padding-left: 20px; }
+.detail-list { margin: 20px 0 20px 25px !important; padding-left: 15px !important; }
 .detail-list li { margin-bottom: 10px; list-style-type: disc; color: var(--dark-green); font-weight: 600; }
 .back-link { display: inline-block; margin-top: 30px; color: var(--primary-green); font-weight: bold; text-decoration: underline; }
 
@@ -254,6 +276,9 @@ ul {
 .feature-img img { width: 100%; height: 250px; object-fit: cover; }
 .feature-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
 
+/* =========================================
+   6. KARTE & FOOTER
+   ========================================= */
 .map-section { background-color: var(--bg-light); }
 .map-container {
     position: relative;
@@ -327,49 +352,9 @@ ul {
 }
 .footer-legal a:hover { opacity: 1; text-decoration: underline; }
 
-@media (max-width: 768px) {
-    .menu-toggle { display: block; }
-    
-    .nav-menu {
-        position: fixed; left: -100%; top: 80px; flex-direction: column;
-        background-color: var(--white); width: 100%; text-align: center; padding: 20px 0;
-        transition: 0.3s; box-shadow: 0 5px 5px rgba(0,0,0,0.1);
-    }
-    .nav-menu.active { left: 0; }
-    .nav-menu li { margin: 15px 0; }
-
-    .footer-content { flex-direction: column; text-align: center; }
-    .footer-box { flex: 0 0 auto; width: 100%; text-align: center !important; }
-    .logo-box { order: -1; margin-bottom: 20px; flex: 0 0 auto; width: auto; }
-
-    .hero {
-        background-size: 100% auto;       
-        background-repeat: no-repeat;
-        background-position: top center;
-        background-color: var(--primary-green);
-        height: auto;
-        min-height: 85vh; 
-        align-items: flex-start;
-        padding-top: 60vw;
-        padding-bottom: 40px;
-    }
-    .hero-content { text-shadow: none; padding: 0 20px; }
-    .hero h1 { font-size: 2.2rem; margin-top: 10px; }
-
-    .sub-hero { height: 40vh; background-size: cover; background-position: center; }
-    .split-layout, .split-layout.reverse { flex-direction: column; }
-    .banner-border h2 { font-size: 2rem; }
-    .feature-img img { height: 200px; }
-}
-
-.navbar .logo img.nav-logo {
-    height: 50px !important;
-    width: auto !important;
-    max-width: 100%;
-    display: block;
-}
-
-/* --- NEUES DESIGN FÜR COOKIE BANNER --- */
+/* =========================================
+   7. COOKIE BANNER
+   ========================================= */
 .cookie-banner {
     position: fixed; bottom: 0; left: 0; width: 100%;
     background-color: var(--white);
@@ -388,41 +373,162 @@ ul {
 .cookie-content p { margin: 0; font-size: 0.95rem; color: var(--text-color); flex: 1; min-width: 280px; }
 .cookie-content a { color: var(--primary-green); text-decoration: underline; font-weight: 600; }
 
-/* Container für die beiden Buttons */
 .cookie-buttons {
     display: flex;
     gap: 10px;
 }
 
-/* 1. Knopf: Akzeptieren (Dunkelgrün gefüllt) */
 .cookie-btn-primary {
-    background-color: var(--primary-green); 
-    color: white;
-    border: 2px solid var(--primary-green); 
-    padding: 8px 25px; 
-    border-radius: 25px;
-    cursor: pointer; 
-    font-weight: 600; 
-    white-space: nowrap;
-    transition: 0.3s;
+    background-color: var(--primary-green); color: white;
+    border: 2px solid var(--primary-green); padding: 8px 25px; 
+    border-radius: 25px; cursor: pointer; font-weight: 600; 
+    white-space: nowrap; transition: 0.3s;
 }
-.cookie-btn-primary:hover { 
-    background-color: var(--dark-green); 
-    border-color: var(--dark-green);
+.cookie-btn-primary:hover { background-color: var(--dark-green); border-color: var(--dark-green); }
+
+.cookie-btn-secondary {
+    background-color: white; color: var(--primary-green);
+    border: 2px solid var(--primary-green); padding: 8px 23px; 
+    border-radius: 25px; cursor: pointer; font-weight: 600; 
+    white-space: nowrap; transition: 0.3s;
+}
+.cookie-btn-secondary:hover { background-color: #f0f5f0; }
+
+.navbar .logo img.nav-logo {
+    height: 50px !important; width: auto !important; max-width: 100%; display: block;
 }
 
-/* 2. Knopf: Nur essenzielle (Weiß mit grünem Rand) */
-.cookie-btn-secondary {
-    background-color: white; 
-    color: var(--primary-green);
-    border: 2px solid var(--primary-green); 
-    padding: 8px 23px; 
-    border-radius: 25px;
-    cursor: pointer; 
-    font-weight: 600; 
-    white-space: nowrap;
-    transition: 0.3s;
-}
-.cookie-btn-secondary:hover { 
-    background-color: #f0f5f0; /* Ganz helles Grün beim Drüberfahren */
+/* =========================================
+   8. RESPONSIVE DESIGN (MOBIL-OPTIMIERUNG)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    /* Zwingender Umbruch für lange Wörter (Bienenfreundlicher!) */
+    h1, h2, h3, h4 {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        -ms-word-break: break-all;
+        word-break: break-word;
+    }
+
+    /* Verkleinert die Überschriften, damit sie auf Handys passen */
+    .text-block h2 {
+        font-size: 1.8rem; 
+        line-height: 1.3;
+    }
+
+    /* Saubere Seitenränder */
+    .container {
+        padding: 0 20px; 
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    /* Layouts auf Handys untereinander stapeln */
+    .split-layout, .split-layout.reverse { 
+        flex-direction: column; 
+        gap: 30px; 
+    }
+    
+    .split-layout .text-block,
+    .split-layout.reverse .text-block {
+        text-align: left;
+        width: 100%;
+        margin: 0;
+    }
+
+    .menu-toggle { display: block; }
+    
+    .nav-menu {
+        position: fixed; left: -100%; top: 80px; flex-direction: column;
+        background-color: var(--white); width: 100%; text-align: center; padding: 20px 0;
+        transition: 0.3s; box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+    }
+    .nav-menu.active { left: 0; }
+    .nav-menu li { margin: 15px 0; }
+
+    /* Footer Mobile: Zentriert */
+    .footer-content { flex-direction: column; text-align: center; }
+    .footer-box { flex: 0 0 auto; width: 100%; text-align: center !important; }
+    .logo-box { order: -1; margin-bottom: 20px; flex: 0 0 auto; width: auto; }
+
+
+    /* --- HERO SECTION (Startbild) MOBILE REPARATUR --- */
+    /* Hier wird erzwungen, dass das Bild GANZ sichtbar ist, ohne abgeschnitten zu sein */
+    .hero {
+        height: auto; 
+        min-height: 85vh; 
+        background-image: url('../JPGs/Hofvonoben.jpeg');
+        background-size: 100% auto; /* 100% = Zeige gesamte Breite ohne Abschneiden */
+        background-repeat: no-repeat;
+        background-position: top center;
+        background-color: var(--primary-green); /* Den leeren Platz unten grün auffüllen */
+        padding: 0;
+        display: flex;
+        align-items: flex-start; /* Inhalt rutscht unter das Bild */
+        justify-content: center;
+    }
+    
+    /* Kein dunkler Schleier nötig, da der Text auf dem Grün steht */
+    .hero-overlay {
+        display: none !important; 
+    }
+
+    .hero-content { 
+        text-shadow: none; 
+        padding: 0 20px; 
+        z-index: 2;
+        width: 100%;
+        text-align: center;
+        margin-top: 60vw; /* Schiebt den Text exakt unter das sichtbare Bild */
+        margin-bottom: 50px;
+    }
+
+    .hero h1 { 
+        font-size: 2.2rem; 
+        margin-top: 0; 
+        margin-bottom: 15px; 
+        color: var(--white);
+        text-shadow: none;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 30px; 
+        color: var(--white);
+        text-shadow: none;
+    }
+
+    /* Schöner, moderner, weißer Button auf dem grünen Kasten */
+    .hero .btn {
+        background-color: var(--white);
+        color: var(--primary-green);
+        border: 2px solid var(--white);
+        font-size: 1.1rem;
+        padding: 12px 35px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .hero .btn:hover {
+        background-color: #f0f5f0;
+    }
+
+
+    /* Sub-Hero (Unterseiten Header) */
+    .sub-hero { height: 40vh; background-size: cover; background-position: center; }
+    .banner-border h2 { font-size: 2rem; }
+    .feature-img img { height: 200px; }
+
+    /* Cookie Banner Mobile Layout */
+    .cookie-buttons {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+    }
+    .cookie-btn-primary, .cookie-btn-secondary {
+        width: 100%;
+        text-align: center;
+        padding: 12px 0;
+    }
 }
