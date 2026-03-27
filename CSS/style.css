@@ -730,3 +730,37 @@ ul {
         margin: 15px 0; 
     }
 }
+/* =========================================
+   ZUSÄTZLICHE ABSTANDS-KORREKTUR (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Halbiert den leeren Raum zwischen den Hauptsektionen */
+    .section {
+        padding: 25px 0 !important; 
+    }
+
+    /* Reduziert große Abstände nach unten (falls du die Klasse .mb-large am Button nutzt) */
+    .mb-large {
+        margin-bottom: 1.5rem !important; 
+    }
+    
+    /* Zieht den Text unter dem Startbild etwas enger zusammen */
+    .hero-content {
+        margin-bottom: 25px !important;
+    }
+}
+/* =========================================
+   HERO-LÜCKEN-FIX (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Schaltet die erzwungene Höhe von 85% des Bildschirms aus */
+    .hero {
+        min-height: auto !important; 
+        padding-bottom: 40px !important; /* Sorgt für einen normalen, moderaten Abstand nach unten */
+    }
+    
+    /* Nimmt zusätzlich noch den extra Rand unter dem Button weg */
+    .hero-content {
+        margin-bottom: 0 !important;
+    }
+}
