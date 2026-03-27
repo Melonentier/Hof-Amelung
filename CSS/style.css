@@ -698,3 +698,35 @@ ul {
         padding-right: 10px;
     }
 }
+
+/* =========================================
+   TABLET-OPTIMIERUNG (z.B. iPad)
+   ========================================= */
+@media (max-width: 1050px) {
+    /* Hamburger-Icon auf Tablets einblenden */
+    .menu-toggle { 
+        display: block; 
+    }
+    
+    /* Navigation als Dropdown/Slide-in wie auf dem Handy */
+    .nav-menu {
+        position: fixed; 
+        left: -100%; 
+        top: 80px; 
+        flex-direction: column;
+        background-color: var(--white); 
+        width: 100%; 
+        text-align: center; 
+        padding: 20px 0;
+        transition: 0.3s; 
+        box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+    }
+    
+    .nav-menu.active { 
+        left: 0; 
+    }
+    
+    .nav-menu li { 
+        margin: 15px 0; 
+    }
+}
